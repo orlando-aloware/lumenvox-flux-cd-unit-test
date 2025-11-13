@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flux-unit-test
+  namespace: flux-unit-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flux-unit-test
+  template:
+    metadata:
+      labels:
+        app: flux-unit-test
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.25
+        ports:
+        - containerPort: 80
